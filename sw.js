@@ -1,4 +1,4 @@
-const CACHE = 'gestione-srl-v27-drinkwise-handoff';
+const CACHE = 'gestione-srl-v28-standalone-handoff';
 const SHELL = new URL('./index.html', self.registration.scope).href;
 
 self.addEventListener('install', event => {

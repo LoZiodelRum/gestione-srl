@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#173b6f">
-  <meta name="description" content="Accedi a Gestione SRL nell'area amministrativa di DrinkWise.">
+  <meta name="description" content="Accedi direttamente a Gestione SRL.">
   <title>Gestione SRL · DrinkWise</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -25,15 +25,17 @@
 <body>
   <main>
     <h1>Gestione SRL</h1>
-    <p>Il gestionale si apre ora nell’area amministrativa del sito DrinkWise.</p>
-    <a class="action" href="https://www.drinkwise.it/admin/finanza?view=gestione-srl" rel="noreferrer">Apri Gestione SRL</a>
-    <p class="note">Usa il tuo account DrinkWise. Se necessario, completa la verifica di sicurezza dell’amministratore. Non cancellare i dati del vecchio collegamento: potrebbero esserci registrazioni locali non ancora sincronizzate.</p>
+    <p>Apertura del gestionale con la grafica originale…</p>
+    <a class="action" href="https://www.drinkwise.it/admin/finanza?view=gestione-srl&amp;presentation=standalone" rel="noreferrer">Apri Gestione SRL</a>
+    <p class="note">Se il collegamento non si apre automaticamente, tocca il pulsante. Per aprirlo sempre a schermo intero, aggiungi alla Home la nuova pagina Gestione SRL dal browser. Non cancellare i dati del vecchio collegamento: potrebbero esserci registrazioni locali non ancora sincronizzate.</p>
   </main>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
         .then(registration => registration.update()).catch(() => {});
     }
+    // Open only the new protected standalone surface; no credentials or local data are passed.
+    if (navigator.onLine !== false) window.location.replace('https://www.drinkwise.it/admin/finanza?view=gestione-srl&presentation=standalone');
   </script>
 </body>
 </html>
